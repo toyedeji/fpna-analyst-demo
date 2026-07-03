@@ -1,0 +1,20 @@
+[Unit]
+Description=FP&A app container (in fpna-pod; no host publish, routed via tailscale sidecar)
+Requires=fpna-pod.service
+After=fpna-pod.service
+BindsTo=fpna-pod.service
+PartOf=fpna-pod.service
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+ExecStartPre=-/usr/bin/podman rm -f fpna-app
+ExecStart=/usr/bin/podman run --rm --name fpna-app --pod fpna-pod \
+  --env-file %h/fpna/.env \
+  --volume %h/fpna/app/warehouse.duckdb:/app/app/warehouse.duckdb:rw \
+  --volume %h/fpna/app/users.json:/app/app/users.json:ro \
+  localhost/fpna:latest
+ExecStop=/usr/bin/podman stop -t 10 fpna-app
+
+[Install]
+WantedBy=default.target

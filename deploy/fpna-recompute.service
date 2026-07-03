@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly FP&A narration recompute
+[Service]
+Type=oneshot
+EnvironmentFile=%h/fpna/.env
+ExecStart=/usr/bin/curl -fsS -X POST -H "Authorization: Bearer ${FPNA_INGEST_TOKEN}" http://127.0.0.1:8077/recompute

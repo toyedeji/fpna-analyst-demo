@@ -1,0 +1,16 @@
+# Egress allowlist for the rootless `fpna` user (uid 10002 on host side via pasta).
+# Allows DNS + HTTPS only; drops everything else. Tighten 443 to a domain
+# allowlist with a forward proxy if you want Anthropic/Google/Airtable-only.
+# Apply:  sudo nft -f deploy/nftables-fpna.nft   (adjust uid to match host user)
+table inet fpna {
+  chain out {
+    type filter hook output priority 0; policy accept;
+    meta skuid 10002 udp dport 53 accept
+    meta skuid 10002 tcp dport 53 accept
+    meta skuid 10002 tcp dport 443 accept
+    meta skuid 10002 udp dport 3478 accept
+    meta skuid 10002 udp dport 41641 accept
+    meta skuid 10002 ct state established,related accept
+    meta skuid 10002 drop
+  }
+}

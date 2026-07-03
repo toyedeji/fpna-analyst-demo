@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly FP&A narration recompute (local, via pod)
+After=fpna.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/fpna/recompute.sh

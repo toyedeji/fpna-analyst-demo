@@ -1,0 +1,15 @@
+tailscale-serve.json — REFERENCE COPY
+
+The LIVE file is ~/tailscale-serve.json on the deploy host, mounted read-only
+into the fpna-ts sidecar at /config/serve.json (see ~/.config/systemd/user/fpna-ts.service).
+
+Edits MUST be made to ~/tailscale-serve.json, then:
+    systemctl --user restart fpna-ts.service
+
+so the sidecar re-applies the config. Editing this repo copy does nothing at runtime.
+
+This copy exists only for disaster recovery and version history. Keep it in sync
+manually after intentional changes to the live file.
+
+Contents are pure routing config — no tokens, keys, or cert material. ${TS_CERT_DOMAIN}
+is a Tailscale-side runtime substitution (resolves to the node's cert domain), not a secret.

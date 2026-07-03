@@ -1,0 +1,51 @@
+# ============================================================================
+# SUPERSEDED (2026-06) — kept for history. DO NOT install this quadlet.
+# ----------------------------------------------------------------------------
+# The live deployment no longer uses this single-container quadlet with a host
+# PublishPort + host-level `tailscale serve`. It now runs a shared-netns pod
+# with a Tailscale userspace sidecar. Source of truth = hand-written user units
+# in ~/.config/systemd/user/ :
+#
+#   fpna-pod.service  podman pod create/start fpna-pod (pause infra; shared netns)
+#   fpna.service      fpna-app  — uvicorn :8000, joins --pod fpna-pod,
+#                                 NO host PublishPort (only reachable in-pod)
+#   fpna-ts.service   fpna-ts   — docker.io/tailscale/tailscale, TS_USERSPACE=true,
+#                                 TS_HOSTNAME=fpna, serve config at ~/tailscale-serve.json,
+#                                 state persisted in ~/tailscale-state
+#
+# Exposure: the sidecar runs `tailscale serve` on 443 (HTTPS, tailnet only),
+# proxying / -> http://127.0.0.1:8000 inside the shared pod netns. There is no
+# host port publish and no public ingress. MagicDNS name: <TAILSCALE_HOST>
+#
+# Env split:
+#   ~/fpna/.env       app secrets (FPNA_SECRET_KEY, FPNA_INGEST_TOKEN, ANTHROPIC_*,
+#                     seed passwords). Read by fpna.service via --env-file.
+#   ~/tailscale.env   TS_AUTHKEY only. Read by fpna-ts.service via --env-file.
+#                     (A copy of TS_AUTHKEY also exists in ~/fpna/.env but is unused
+#                      by the sidecar; rotate the key in ~/tailscale.env.)
+#
+# Ingest base is now https://<TAILSCALE_HOST>/ingest/* on plain 443
+# (no :8077 / :8443). See HANDOFF.md.
+# ============================================================================
+
+# ---- original (historical) host-publish + host-serve quadlet, no longer used ----
+# Rootless Podman Quadlet — place in ~/.config/containers/systemd/ for user `fpna`,
+# then: systemctl --user daemon-reload && systemctl --user start fpna
+[Unit]
+Description=FP&A analyst environment
+After=network-online.target
+
+[Container]
+Image=localhost/fpna:latest
+ContainerName=fpna
+# Bind to loopback only; Tailscale serve exposes it on the tailnet (see HANDOFF.md)
+PublishPort=127.0.0.1:8077:8000
+EnvironmentFile=%h/fpna/.env
+Volume=%h/fpna/app/warehouse.duckdb:/app/app/warehouse.duckdb:ro
+Volume=%h/fpna/app/users.json:/app/app/users.json:ro
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

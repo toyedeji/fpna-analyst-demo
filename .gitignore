@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+app/users.json
+app/warehouse.duckdb

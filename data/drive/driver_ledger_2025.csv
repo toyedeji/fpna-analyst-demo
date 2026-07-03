@@ -1,0 +1,79 @@
+period,plant,line,driver,account,fav,note
+2025-05,PLT-EU,EVP,volume,4000,-483000,Cell supplier delay: 420 EVP units not built
+2025-06,PLT-EU,EVP,volume,4000,-299000,"Residual catch-up shortfall, 260 units"
+2025-05,PLT-EU,EVP,freight,5300,-49096.0,Expedited air freight to hold key OEM program
+2025-07,PLT-NA,EVP,battery,5000,71575.46,Cell cost deflation ~7% vs plan
+2025-07,PLT-EU,EVP,battery,5000,83504.71,Cell cost deflation ~7% vs plan
+2025-07,PLT-AP,EVP,battery,5000,59646.22,Cell cost deflation ~7% vs plan
+2025-08,PLT-NA,EVP,battery,5000,70081.2,Cell cost deflation ~7% vs plan
+2025-08,PLT-EU,EVP,battery,5000,81761.4,Cell cost deflation ~7% vs plan
+2025-08,PLT-AP,EVP,battery,5000,58401.0,Cell cost deflation ~7% vs plan
+2025-09,PLT-NA,EVP,battery,5000,68040.0,Cell cost deflation ~7% vs plan
+2025-09,PLT-EU,EVP,battery,5000,79380.0,Cell cost deflation ~7% vs plan
+2025-09,PLT-AP,EVP,battery,5000,56700.0,Cell cost deflation ~7% vs plan
+2025-10,PLT-NA,EVP,battery,5000,65998.8,Cell cost deflation ~7% vs plan
+2025-10,PLT-EU,EVP,battery,5000,76998.6,Cell cost deflation ~7% vs plan
+2025-10,PLT-AP,EVP,battery,5000,54999.0,Cell cost deflation ~7% vs plan
+2025-11,PLT-NA,EVP,battery,5000,64504.54,Cell cost deflation ~7% vs plan
+2025-11,PLT-EU,EVP,battery,5000,75255.29,Cell cost deflation ~7% vs plan
+2025-11,PLT-AP,EVP,battery,5000,53753.78,Cell cost deflation ~7% vs plan
+2025-12,PLT-NA,EVP,battery,5000,63957.6,Cell cost deflation ~7% vs plan
+2025-12,PLT-EU,EVP,battery,5000,74617.2,Cell cost deflation ~7% vs plan
+2025-12,PLT-AP,EVP,battery,5000,53298.0,Cell cost deflation ~7% vs plan
+2025-07,PLT-NA,STD,labor,5200,-38173.58,Overtime to cover 22 open roles (hiring gap)
+2025-08,PLT-NA,STD,labor,5200,-37376.64,Overtime to cover 22 open roles (hiring gap)
+2025-09,PLT-NA,STD,labor,5200,-36288.0,Overtime to cover 22 open roles (hiring gap)
+2025-03,PLT-EU,STD,price,4000,-69120.0,Price concession + EUR/USD headwind
+2025-04,PLT-EU,STD,price,4000,-71193.6,Price concession + EUR/USD headwind
+2025-05,PLT-EU,STD,price,4000,-72711.58,Price concession + EUR/USD headwind
+2025-06,PLT-EU,STD,price,4000,-73267.2,Price concession + EUR/USD headwind
+2025-06,PLT-AP,EVP,mix,4000,91425.0,Premium/EV mix richer than plan
+2025-06,PLT-AP,STD,volume,4000,158745.6,Demand recovery in APAC standard line
+2025-07,PLT-AP,EVP,mix,4000,90731.68,Premium/EV mix richer than plan
+2025-07,PLT-AP,STD,volume,4000,157541.76,Demand recovery in APAC standard line
+2025-08,PLT-AP,EVP,mix,4000,88837.5,Premium/EV mix richer than plan
+2025-08,PLT-AP,STD,volume,4000,154252.8,Demand recovery in APAC standard line
+2025-09,PLT-AP,EVP,mix,4000,86250.0,Premium/EV mix richer than plan
+2025-09,PLT-AP,STD,volume,4000,149760.0,Demand recovery in APAC standard line
+2025-10,PLT-AP,EVP,mix,4000,83662.5,Premium/EV mix richer than plan
+2025-10,PLT-AP,STD,volume,4000,145267.2,Demand recovery in APAC standard line
+2025-11,PLT-AP,EVP,mix,4000,81768.32,Premium/EV mix richer than plan
+2025-11,PLT-AP,STD,volume,4000,141978.24,Demand recovery in APAC standard line
+2025-12,PLT-AP,EVP,mix,4000,81075.0,Premium/EV mix richer than plan
+2025-12,PLT-AP,STD,volume,4000,140774.4,Demand recovery in APAC standard line
+2025-01,PLT-EU,STD,volume,4000,11042.15,ordinary volume variance
+2025-01,PLT-EU,EVP,volume,4000,18130.0,ordinary volume variance
+2025-01,PLT-AP,EVP,volume,4000,-13944.15,ordinary volume variance
+2025-02,PLT-NA,STD,volume,4000,17023.98,ordinary volume variance
+2025-02,PLT-AP,STD,volume,4000,15151.18,ordinary volume variance
+2025-03,PLT-NA,EVP,volume,4000,-10710.4,ordinary volume variance
+2025-03,PLT-EU,STD,volume,4000,5624.78,ordinary volume variance
+2025-03,PLT-AP,STD,volume,4000,-19814.96,ordinary volume variance
+2025-03,PLT-AP,EVP,volume,4000,9087.16,ordinary volume variance
+2025-04,PLT-EU,STD,volume,4000,6319.18,ordinary volume variance
+2025-04,PLT-AP,EVP,volume,4000,-11120.91,ordinary volume variance
+2025-05,PLT-NA,EVP,volume,4000,3592.54,ordinary volume variance
+2025-05,PLT-EU,EVP,volume,4000,-16406.37,ordinary volume variance
+2025-06,PLT-NA,STD,volume,4000,-1479.59,ordinary volume variance
+2025-06,PLT-NA,EVP,volume,4000,17845.08,ordinary volume variance
+2025-06,PLT-EU,EVP,volume,4000,13726.05,ordinary volume variance
+2025-07,PLT-NA,STD,volume,4000,-19888.81,ordinary volume variance
+2025-07,PLT-NA,EVP,volume,4000,2089.45,ordinary volume variance
+2025-07,PLT-AP,STD,volume,4000,-20799.45,ordinary volume variance
+2025-08,PLT-NA,STD,volume,4000,7476.97,ordinary volume variance
+2025-08,PLT-NA,EVP,volume,4000,1719.59,ordinary volume variance
+2025-08,PLT-EU,STD,volume,4000,10575.18,ordinary volume variance
+2025-08,PLT-EU,EVP,volume,4000,-16086.97,ordinary volume variance
+2025-08,PLT-AP,STD,volume,4000,14177.73,ordinary volume variance
+2025-08,PLT-AP,EVP,volume,4000,-380.96,ordinary volume variance
+2025-09,PLT-NA,STD,volume,4000,14155.05,ordinary volume variance
+2025-09,PLT-NA,EVP,volume,4000,-2237.93,ordinary volume variance
+2025-09,PLT-EU,EVP,volume,4000,-19624.71,ordinary volume variance
+2025-10,PLT-EU,EVP,volume,4000,21573.51,ordinary volume variance
+2025-10,PLT-AP,EVP,volume,4000,-10053.97,ordinary volume variance
+2025-11,PLT-NA,STD,volume,4000,18204.05,ordinary volume variance
+2025-11,PLT-AP,STD,volume,4000,2451.97,ordinary volume variance
+2025-11,PLT-AP,EVP,volume,4000,1780.11,ordinary volume variance
+2025-12,PLT-NA,STD,volume,4000,-17404.32,ordinary volume variance
+2025-12,PLT-NA,EVP,volume,4000,16410.17,ordinary volume variance
+2025-12,PLT-EU,STD,volume,4000,11418.95,ordinary volume variance

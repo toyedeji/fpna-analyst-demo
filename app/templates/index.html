@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FP&A Analyst Environment</title>
+<style>
+  :root{--ink:#0D1420;--surf:#141D2E;--surf2:#1A2536;--line:#243044;--text:#E6ECF5;
+    --muted:#8A97AC;--accent:#6FA8DC;--fav:#4FB286;--unf:#E06C75;--sig:#E0A458;
+    --mono:ui-monospace,"JetBrains Mono",SFMono-Regular,monospace;
+    --serif:"Source Serif 4",Georgia,serif;}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);
+    font-family:ui-sans-serif,system-ui,Inter,sans-serif;font-size:14px}
+  .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+  nav{background:var(--surf);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh}
+  .brand{font-weight:600;font-size:15px;padding:6px 10px 16px}
+  .brand small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+  .navitem{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--muted);
+    cursor:pointer;font-size:13px;margin-bottom:2px}
+  .navitem:hover{background:var(--surf2);color:var(--text)}
+  .navitem.active{background:var(--surf2);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+  .navnum{font-family:var(--mono);font-size:11px;color:var(--line);width:16px}
+  .navitem.active .navnum{color:var(--accent)}
+  main{padding:26px 30px;max-width:1100px}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  h1{font-size:20px;font-weight:500;margin:0}
+  .who{color:var(--muted);font-size:12px}
+  .who a{color:var(--accent);text-decoration:none;margin-left:10px}
+  .layerdesc{color:var(--muted);font-size:13px;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+  .kpi{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi .lab{color:var(--muted);font-size:12px}
+  .kpi .val{font-family:var(--mono);font-size:26px;margin:6px 0 2px}
+  .kpi .vs{font-family:var(--mono);font-size:12px}
+  .kpi .story{font-family:var(--serif);font-size:13px;color:#c8d2e2;margin-top:10px;line-height:1.45;
+    border-top:1px solid var(--line);padding-top:10px}
+  .fav{color:var(--fav)} .unf{color:var(--unf)} .sig{color:var(--sig)}
+  .panel{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+  .panel h2{font-size:14px;font-weight:500;margin:0 0 14px}
+  .bar-row{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+  .bar-track{position:relative;height:18px;background:var(--surf2);border-radius:4px}
+  .bar{position:absolute;top:0;height:18px;border-radius:4px}
+  .num{font-family:var(--mono);text-align:right}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:400} td.n{font-family:var(--mono);text-align:right}
+  .sigcard{border-left:2px solid var(--sig);background:var(--surf2);border-radius:0 8px 8px 0;
+    padding:12px 14px;margin-bottom:10px}
+  .sigcard .meta{color:var(--muted);font-size:11px;font-family:var(--mono)}
+  .sigcard .subj{font-weight:500;margin:3px 0 6px}
+  .sigcard .body{color:#c0cad9;font-size:12.5px;line-height:1.5}
+  .sigcard .impact{margin-top:8px;font-family:var(--mono);font-size:12px}
+  .spark{width:100%;height:120px}
+</style></head>
+<body>
+<div class="app">
+  <nav>
+    <div class="brand">Voltare Components<small>FP&A analyst · FY2025</small></div>
+    <div id="nav"></div>
+  </nav>
+  <main>
+    <div class="topbar"><h1 id="title"></h1>
+      <div class="who">{{ user.username }} · {{ user.role }}<a href="/logout">Sign out</a></div></div>
+    <p class="layerdesc" id="desc"></p>
+    <div id="view">Loading…</div>
+  </main>
+</div>
+<script>
+const LAYERS=[
+  ["overview","Executive pulse","Financial health with the operational reasoning behind every number."],
+  ["variance","Variance intelligence","Actual vs budget, decomposed into the drivers that moved it."],
+  ["manufacturing","Manufacturing & supply chain","Utilization, downtime, supplier reliability and logistics cost."],
+  ["workforce","Workforce","Labor conditions mapped to cost structure and throughput."],
+  ["treasury","Treasury & liquidity","Leverage path, covenant headroom and revolver capacity."],
+  ["forecast","Forecast & planning","Forward assumptions and scenarios from the planning layer."],
+  ["signals","Operational signals","Inbox events translated into quantified financial impact."],
+];
+const fmtM=x=>(x<0?"-$":"$")+Math.abs(x).toFixed(1)+"M";
+const sign=x=>x>=0?"fav":"unf";
+const nav=document.getElementById('nav');
+LAYERS.forEach(([id,name],i)=>{
+  const d=document.createElement('div'); d.className='navitem'; d.dataset.id=id;
+  d.innerHTML=`<span class="navnum">${String(i+1).padStart(2,'0')}</span>${name}`;
+  d.onclick=()=>show(id); nav.appendChild(d);
+});
+async function get(layer){const r=await fetch('/api/'+layer); if(!r.ok) throw new Error('HTTP '+r.status+' on /api/'+layer); return r.json();}
+async function show(id){
+  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+  const meta=LAYERS.find(l=>l[0]===id);
+  document.getElementById('title').textContent=meta[1];
+  document.getElementById('desc').textContent=meta[2];
+  const v=document.getElementById('view'); v.innerHTML='Loading…';
+  try{
+    const data=await get(id); v.innerHTML=RENDER[id](data);
+    if(id==='treasury') drawSpark(data);
+  }catch(e){
+    v.innerHTML='<div class="panel"><h2>Could not load this layer</h2>'+
+    '<div class="panel" style="border-color:var(--unf)">'+String(e)+'</div></div>';
+  }
+}
+const RENDER={
+  overview:d=>`<div class="grid">${d.kpis.map(k=>{
+    const vs=k.unit==='x'?`headroom ${k.var>=0?'+':''}${k.var}`:`${k.var>=0?'+':''}${k.unit==='%'?k.var+' pts':fmtM(k.var)} vs budget`;
+    return `<div class="kpi"><div class="lab">${k.label}</div>
+      <div class="val">${k.unit==='$M'?fmtM(k.value):k.value+(k.unit==='%'?'%':k.unit)}</div>
+      <div class="vs ${sign(k.var)}">${vs}</div>
+      <div class="story">${k.story}</div></div>`;}).join('')}</div>
+    <p class="layerdesc" style="margin-top:14px">Every KPI carries its own driver story, traced to the variance bridge.</p>`,
+  variance:d=>{
+    const max=Math.max(...d.bridge.map(b=>Math.abs(b.oi)),0.01);
+    const bars=d.bridge.map(b=>{const w=Math.abs(b.oi)/max*100;const c=b.oi>=0?'var(--fav)':'var(--unf)';
+      return `<div class="bar-row"><div>${b.driver}</div>
+        <div class="bar-track"><div class="bar" style="${b.oi>=0?'left:50%':'right:50%'};width:${w/2}%;background:${c}"></div></div>
+        <div class="num ${sign(b.oi)}">${fmtM(b.oi)}</div></div>`;}).join('');
+    return `<div class="panel"><h2>Operating-income bridge — drivers (FY)</h2>${bars}</div>
+      <div class="panel"><h2>Monthly P&amp;L</h2><table><tr><th>Period</th><th>Revenue</th><th>Gross profit</th><th>EBITDA</th><th>Net income</th></tr>
+      ${d.monthly.map(m=>`<tr><td>${m.period}</td><td class="n">${fmtM(m.revenue)}</td><td class="n">${fmtM(m.gross_profit)}</td><td class="n">${fmtM(m.ebitda)}</td><td class="n">${fmtM(m.net_income)}</td></tr>`).join('')}</table></div>`;},
+  treasury:d=>`<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi"><div class="lab">Peak leverage</div><div class="val sig">${d.peak.leverage}x</div><div class="vs">${d.peak.period} · ${d.peak.headroom>=0?'+':''}${d.peak.headroom} turns headroom</div></div>
+      <div class="kpi"><div class="lab">Covenant</div><div class="val">${d.covenant}x</div><div class="vs">max net leverage</div></div>
+      <div class="kpi"><div class="lab">Current leverage</div><div class="val">${d.path[d.path.length-1].leverage}x</div><div class="vs fav">${d.path[d.path.length-1].headroom>=0?'+':''}${d.path[d.path.length-1].headroom} turns headroom</div></div></div>
+      <div class="panel"><h2>Net leverage vs 3.5x covenant</h2><svg class="spark" id="spark" viewBox="0 0 600 120" preserveAspectRatio="none"></svg></div>`,
+  manufacturing:d=>tbl(d.rows,[["period","Period"],["plant","Plant"],["utilization","Util %","n"],["downtime_hours","Downtime h","n"],["supplier_otd","Supplier OTD %","n"],["logistics_index","Logistics idx","n"]]),
+  workforce:d=>tbl(d.rows,[["period","Period"],["plant","Plant"],["headcount","Headcount","n"],["open_roles","Open roles","n"],["overtime","Overtime %","n"],["attrition","Attrition %","n"],["wage_inflation","Wage infl %","n"]]),
+  forecast:d=>`<div class="panel"><h2>Planning assumptions (Airtable layer)</h2><table><tr><th>Driver</th><th>Scope</th><th>Assumption</th><th>Confidence</th><th>Direction</th></tr>
+      ${d.assumptions.map(a=>`<tr><td>${a.driver}</td><td>${a.scope}</td><td>${a.assumption}</td><td>${a.confidence}</td><td>${a.fav_unfav}</td></tr>`).join('')}</table></div>
+      <div class="panel"><h2>Scenarios</h2><table><tr><th>Scenario</th><th>Battery Δ</th><th>APAC volume Δ</th><th>NA hiring met</th></tr>
+      ${d.scenarios.map(s=>`<tr><td>${s.name}</td><td class="n">${(s.battery_delta*100).toFixed(0)}%</td><td class="n">${(s.ap_volume_delta*100).toFixed(0)}%</td><td>${s.na_hiring_met}</td></tr>`).join('')}</table></div>`,
+  signals:d=>`<div class="panel"><h2>Operational signals → financial impact</h2>${d.signals.map(s=>{
+      const imp=s.realized_oi_impact==null?'<span class="meta">context only</span>':
+        `<span class="${s.realized_oi_impact>=0?'fav':'unf'}">realized OI impact ${fmtM(s.realized_oi_impact)}</span>`;
+      return `<div class="sigcard"><div class="meta">${s.date} · ${s.from}</div>
+        <div class="subj">${s.subject}</div><div class="body">${s.body}</div>
+        <div class="impact">${imp}</div></div>`;}).join('')}</div>`,
+};
+function tbl(rows,cols){return `<div class="panel"><table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+  ${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]||''}">${r[c[0]]}</td>`).join('')}</tr>`).join('')}</tr></table></div>`;}
+function drawSpark(d){
+  const s=document.getElementById('spark');if(!s)return;
+  const xs=d.path.map((_,i)=>40+i*(540/(d.path.length-1)));
+  const ys=d.path.map(p=>p.leverage);
+  const min=2.0,max=3.6,sc=v=>110-((v-min)/(max-min))*100;
+  const cov=sc(d.covenant);
+  const line=d.path.map((p,i)=>`${i?'L':'M'}${xs[i].toFixed(0)},${sc(p.leverage).toFixed(0)}`).join(' ');
+  let pts=d.path.map((p,i)=>`<circle cx="${xs[i].toFixed(0)}" cy="${sc(p.leverage).toFixed(0)}" r="${p.period===d.peak.period?3.5:2}" fill="${p.period===d.peak.period?'var(--sig)':'var(--accent)'}"/>`).join('');
+  s.innerHTML=`<line x1="40" y1="${cov}" x2="580" y2="${cov}" stroke="var(--unf)" stroke-dasharray="4 4" stroke-width="1"/>
+    <text x="44" y="${cov-5}" fill="var(--unf)" font-size="10">3.5x covenant</text>
+    <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="1.5"/>${pts}
+    <text x="${xs[d.path.findIndex(p=>p.period===d.peak.period)]}" y="${sc(d.peak.leverage)-8}" fill="var(--sig)" font-size="10" text-anchor="middle">peak ${d.peak.leverage}x</text>`;
+}
+show('overview');
+</script>
+</body></html>

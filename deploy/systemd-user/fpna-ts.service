@@ -1,0 +1,24 @@
+[Unit]
+Description=Tailscale sidecar for FP&A pod (userspace; node hostname fpna)
+Requires=fpna-pod.service
+After=fpna-pod.service fpna.service
+BindsTo=fpna-pod.service
+PartOf=fpna-pod.service
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+ExecStartPre=-/usr/bin/podman rm -f fpna-ts
+ExecStart=/usr/bin/podman run --rm --name fpna-ts --pod fpna-pod \
+  --env-file %h/tailscale.env \
+  --env TS_USERSPACE=true \
+  --env TS_HOSTNAME=fpna \
+  --env TS_STATE_DIR=/var/lib/tailscale \
+  --env TS_SERVE_CONFIG=/config/serve.json \
+  --volume %h/tailscale-state:/var/lib/tailscale \
+  --volume %h/tailscale-serve.json:/config/serve.json:ro \
+  docker.io/tailscale/tailscale:latest
+ExecStop=/usr/bin/podman stop -t 10 fpna-ts
+
+[Install]
+WantedBy=default.target

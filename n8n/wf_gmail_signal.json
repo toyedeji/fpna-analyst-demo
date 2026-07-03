@@ -1,0 +1,43 @@
+{
+  "name": "FP&A — Gmail operational signals",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [ { "mode": "everyMinute" } ] },
+        "simple": true,
+        "filters": {}
+      },
+      "id": "gmail-trigger",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [ 260, 300 ],
+      "credentials": { "gmailOAuth2": { "id": "REPLACE_GMAIL_CRED_ID", "name": "Gmail account" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://OCI_TAILNET_HOST:8077/ingest/signal",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Authorization", "value": "Bearer ={{$env.FPNA_INGEST_TOKEN}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source\": \"gmail\",\n  \"msg_id\": \"{{$json.id}}\",\n  \"ts\": \"{{$json.date}}\",\n  \"from\": \"{{$json.from}}\",\n  \"subject\": \"{{$json.subject}}\",\n  \"body\": {{ JSON.stringify($json.snippet || $json.text || '') }}\n}",
+        "options": {}
+      },
+      "id": "post-ingest",
+      "name": "POST /ingest/signal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [ 560, 300 ]
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": { "main": [ [ { "node": "POST /ingest/signal", "type": "main", "index": 0 } ] ] }
+  },
+  "settings": {},
+  "_comment": "Pod extracts the structured signal (no 'extracted' field sent). The other three workflows follow the same shape: Airtable Trigger -> POST /ingest/assumptions; Google Drive Trigger (watch financials folder) -> download+parse -> POST /ingest/financials; Schedule (nightly) -> POST /recompute. Replace OCI_TAILNET_HOST and the credential id."
+}

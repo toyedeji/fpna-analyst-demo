@@ -1,0 +1,13 @@
+account,name,category,tag
+4000,Product Revenue,Revenue,rev
+5000,Materials (Cells/Battery),COGS,battery
+5100,Other Materials,COGS,matl
+5200,Direct Labor,COGS,labor
+5300,Freight & Logistics,COGS,freight
+5400,Plant Overhead,COGS,ovh
+6000,Salaries & Admin,OpEx,sga
+6200,Sales & Marketing,OpEx,sm
+6300,R&D,OpEx,rnd
+7000,Depreciation & Amort.,Other,da
+8000,Interest Expense,Other,int
+9000,Income Tax,Other,tax

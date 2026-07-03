@@ -1,0 +1,101 @@
+[
+  {
+    "id": "M1",
+    "date": "2025-04-24",
+    "from": "ops-procurement@voltare.example",
+    "subject": "[URGENT] Cell supplier Hanwa \u2014 2-week delay on EU EVP allocation",
+    "body": "Hanwa flagged a 2-week slip on prismatic cell shipments to Wroclaw. We will be ~420 EVP units short in May and likely ~260 in June unless we expedite. Recommending air freight on the Daimler program to protect the OEM commitment.",
+    "ground_truth": {
+      "plant": "PLT-EU",
+      "line": "EVP",
+      "driver": "volume",
+      "month": "2025-05",
+      "direction": "unfavorable",
+      "est_units": 420
+    }
+  },
+  {
+    "id": "M2",
+    "date": "2025-05-02",
+    "from": "logistics@voltare.example",
+    "subject": "Air freight authorization \u2014 Wroclaw EVP (Daimler hold)",
+    "body": "Approved expedited air freight to cover the cell delay. Incremental freight ~1.9x standard lane on ~680 units. Will hit May logistics cost.",
+    "ground_truth": {
+      "plant": "PLT-EU",
+      "line": "EVP",
+      "driver": "freight",
+      "month": "2025-05",
+      "direction": "unfavorable"
+    }
+  },
+  {
+    "id": "M3",
+    "date": "2025-06-18",
+    "from": "hr-na@voltare.example",
+    "subject": "Sparta hiring gap \u2014 22 open roles, overtime running hot",
+    "body": "We're still 22 heads short on the STD line at Sparta. Overtime is tracking ~18% of hours through Q3 to hold throughput. Recruiting expects to close the gap by October.",
+    "ground_truth": {
+      "plant": "PLT-NA",
+      "line": "STD",
+      "driver": "labor",
+      "month": "2025-07",
+      "direction": "unfavorable"
+    }
+  },
+  {
+    "id": "M4",
+    "date": "2025-06-30",
+    "from": "category-mgmt@voltare.example",
+    "subject": "Cell cost repricing \u2014 H2 deflation ~7%",
+    "body": "Closed the H2 cell repricing. Expect ~7% lower battery cost per EVP unit across all plants for Jul\u2013Dec vs budget. Booking to the reforecast.",
+    "ground_truth": {
+      "plant": "ALL",
+      "line": "EVP",
+      "driver": "battery",
+      "month": "2025-07",
+      "direction": "favorable"
+    }
+  },
+  {
+    "id": "M5",
+    "date": "2025-03-11",
+    "from": "sales-eu@voltare.example",
+    "subject": "EU standard pricing \u2014 concession + EUR weakness",
+    "body": "Two EU accounts pushed back on price; agreed ~4% concession on STD. With EUR softness this is a revenue headwind Mar\u2013Jun.",
+    "ground_truth": {
+      "plant": "PLT-EU",
+      "line": "STD",
+      "driver": "price",
+      "month": "2025-03",
+      "direction": "unfavorable"
+    }
+  },
+  {
+    "id": "M6",
+    "date": "2025-06-05",
+    "from": "sales-ap@voltare.example",
+    "subject": "APAC recovery + richer EV mix",
+    "body": "APAC standard demand recovering (~+6% from June) and OEM ramp is pulling a richer premium mix (~+5%). Updating the pipeline.",
+    "ground_truth": {
+      "plant": "PLT-AP",
+      "line": "EVP",
+      "driver": "mix",
+      "month": "2025-06",
+      "direction": "favorable"
+    }
+  },
+  {
+    "id": "M7",
+    "date": "2025-08-21",
+    "from": "treasury@voltare.example",
+    "subject": "Revolver / leverage check \u2014 peak behind us",
+    "body": "With H1 EV-line capex done, net leverage peaked mid-year. H2 cash build should restore headroom under the 3.5x covenant. Watching closely.",
+    "ground_truth": {
+      "plant": "ALL",
+      "line": "ALL",
+      "driver": "treasury",
+      "month": "2025-08",
+      "direction": "context"
+    }
+  }
+]

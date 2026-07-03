@@ -1,0 +1,12 @@
+{
+  "owner": {
+    "username": "owner",
+    "password_hash": "<run: python3 scripts/seed_users.py to generate>",
+    "role": "owner"
+  },
+  "analyst": {
+    "username": "analyst",
+    "password_hash": "<run: python3 scripts/seed_users.py to generate>",
+    "role": "analyst"
+  }
+}

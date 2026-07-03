@@ -1,0 +1,80 @@
+{
+  "table": "Planning Assumptions",
+  "as_of": "2025-09-30 (Q3 reforecast)",
+  "records": [
+    {
+      "id": "A1",
+      "driver": "battery_cost",
+      "scope": "EVP all plants",
+      "assumption": "-7% vs budget H2",
+      "confidence": "High",
+      "source": "Supplier contract repricing",
+      "fav_unfav": "Favorable"
+    },
+    {
+      "id": "A2",
+      "driver": "volume",
+      "scope": "PLT-AP STD",
+      "assumption": "+6% demand recovery from Jun",
+      "confidence": "Medium",
+      "source": "Sales pipeline",
+      "fav_unfav": "Favorable"
+    },
+    {
+      "id": "A3",
+      "driver": "mix",
+      "scope": "PLT-AP EVP",
+      "assumption": "+5% premium mix",
+      "confidence": "Medium",
+      "source": "OEM program ramp",
+      "fav_unfav": "Favorable"
+    },
+    {
+      "id": "A4",
+      "driver": "price",
+      "scope": "PLT-EU STD",
+      "assumption": "-4% concession + FX",
+      "confidence": "High",
+      "source": "Renegotiated EU contracts",
+      "fav_unfav": "Unfavorable"
+    },
+    {
+      "id": "A5",
+      "driver": "hiring",
+      "scope": "PLT-NA",
+      "assumption": "22 roles filled by Oct; OT normalizes",
+      "confidence": "Low",
+      "source": "Recruiting plan",
+      "fav_unfav": "Favorable (if met)"
+    },
+    {
+      "id": "A6",
+      "driver": "capex",
+      "scope": "PLT-EU EV line",
+      "assumption": "$48M, front-loaded H1",
+      "confidence": "High",
+      "source": "Board-approved capex",
+      "fav_unfav": "Leverage pressure H1"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Base",
+      "battery_delta": -0.07,
+      "ap_volume_delta": 0.06,
+      "na_hiring_met": true
+    },
+    {
+      "name": "Downside",
+      "battery_delta": -0.02,
+      "ap_volume_delta": 0.01,
+      "na_hiring_met": false
+    },
+    {
+      "name": "Upside",
+      "battery_delta": -0.1,
+      "ap_volume_delta": 0.1,
+      "na_hiring_met": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=FP&A pod (shared netns: app container + tailscale sidecar)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/bin/podman pod rm -f fpna-pod
+ExecStart=/usr/bin/podman pod create --name fpna-pod --infra-image k8s.gcr.io/pause:3.5
+ExecStart=/usr/bin/podman pod start fpna-pod
+ExecStop=/usr/bin/podman pod rm -f fpna-pod
+
+[Install]
+WantedBy=default.target
