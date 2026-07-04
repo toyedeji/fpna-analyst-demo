@@ -62,7 +62,7 @@ This relied on `deploy/fpna.container` publishing `127.0.0.1:8077:8000` and the 
 `tailscaled`. Replaced by the sidecar above. `deploy/fpna.container` carries the same
 SUPERSEDED notice.
 
-**3. Wire the live sources on the homelab (Claude Code on CT 116 / n8n host)**
+**3. Wire the live sources on the testlab (Claude Code on CT 116 / n8n host)**
 > "Import n8n/wf_gmail_signal.json. Build the three sibling workflows it documents:
 > Airtable Trigger -> POST /ingest/assumptions; Google Drive Trigger on the financials
 > folder -> download+parse -> POST /ingest/financials; nightly Schedule -> POST /recompute.
